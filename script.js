@@ -44,7 +44,7 @@ function paint(el,id,v,unique){
  el.setAttribute('viewBox',[bb.l-pad,-bb.t-pad,bb.r-bb.l+2*pad,bb.t-bb.b+2*pad].join(' '));
  let svg='<defs>'+[0,1].map(n=>'<pattern id="'+pat+n+'" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate('+(n?45:-45)+')"><path d="M0 0V3" stroke="var(--blue)" stroke-width=".42"/></pattern>').join('')+'</defs>';
  function shape(i){
- const [[x,y]]=i.p,cls=i.layer.toLowerCase(),sw=cls==='object'?Math.max(.48,span*.004):Math.max(.25,span*.002);
+ const [[x,y]]=i.p,cls=i.layer.toLowerCase(),sw=['object','arrow','cutting'].includes(cls)?Math.max(.48,span*.004):Math.max(.25,span*.002);
  if(i.kind==='dim')return dimSVG(i,fs);
  if(i.kind==='text')return '<text class="dimtext" x="'+x+'" y="'+(-y)+'" font-size="'+i.size+'">'+esc(i.value)+'</text>';
  if(i.kind==='hatch'){
@@ -88,7 +88,7 @@ function sequence(i){
 }
 function guide(i,n,angle){
  const cmd=toolName(i),[alias,place]=commands[cmd];
- const name=({Object:'Visible outline',Hidden:'Hidden edge',Center:'Centreline',Hatch:'Section lining',Dimension:'Annotation',Detail:'Thread detail'})[i.layer];
+ const name=({Cutting:'Cutting plane',Arrow:'Viewing arrow',Object:'Visible outline',Hidden:'Hidden edge',Center:'Centreline',Hatch:'Section lining',Dimension:'Annotation',Detail:'Thread detail'})[i.layer];
  const label=cmd==='CIRCLE'?'circle, radius '+i.r+' mm':cmd==='PLINE'?(i.closed?'closed outline':'connected edges'):cmd==='LINE'?'line':cmd.toLowerCase();
  const menu='Home → Layers → layer list → <strong>'+i.layer+'</strong>. ';
  let body=menu+'Ribbon: '+esc(place)+'. Command: <strong>'+cmd+'</strong> ('+alias+'). ';
@@ -111,7 +111,8 @@ function plates(s){if(!s[7])return '';
  return '<details><summary>Inspect original manual plates · pp. '+s[4]+'</summary><div class="sourcegrid">'+s[7].split(' ').map(key=>'<button data-plate="'+key+'"><img loading="lazy" alt="Original drawing on page '+key.split('-')[0]+'" src="assets/p'+key+'.webp"><small>Page '+key.split('-')[0]+' · enlarge ↗</small></button>').join('')+'</div></details>';
 }
 function render(){
- active=sheets.find(s=>'#'+s[0]===location.hash)||sheets[0];const s=active,id=s[0],m=drawings[id],t=teachingFor(id);stepIds=[];nav();
+ const destination=location.hash.slice(1);
+ active=sheets.find(s=>s[0]===destination)||(destination.startsWith('topic-')?sheets.find(s=>s[0]==='heads'):sheets[0]);const s=active,id=s[0],m=drawings[id],t=teachingFor(id);stepIds=[];nav();
  const views=m.labels.map((v,j)=>'<option value="'+j+'">'+esc(v.name)+'</option>').join('');
  const mistakes=t.slice(1,3).map(pair=>pair.split('|')).map(([q,a])=>'<div class="callout"><strong>'+q+'</strong><br>'+a+'</div>').join('');
  const qs=t.slice(3).map(pair=>pair.split('|')).map(([q,a])=>'<details><summary>'+q+'</summary>'+a+'</details>').join('');
@@ -121,27 +122,39 @@ function render(){
  return '<details class="viewsteps" '+(!j?'open':'')+'><summary>'+esc(v.name)+' · '+items.length+' actions</summary>'+items.map(({i,n})=>guide(i,n,(id==='stud'&&i.p[0][1]<70)||(id==='rivets'&&i.p[0][1]>143)||(id==='coupling'&&i.p[0][0]>312)?90:0)).join('')+'</details>';
  }).join('');
  const projection=id==='p7'?'Third angle. Place the plan above the front view.': 'First angle for orthographic layouts. Place the plan below the front and the right-side view to its left.';
- $('#main').innerHTML='<div class="eyebrow">'+s[2]+' / '+s[1]+'</div><h2>'+s[3]+'</h2><div class="meta">Manual pp. '+s[4]+' · Drawing '+id.toUpperCase()+'</div><p class="intro">'+s[5]+'</p><p>'+s[6]+'</p>'+m.notes.map(n=>'<p class="callout">'+n+'</p>').join('')+
- '<section><h3>Blueprint viewer</h3><div class="row"><label for="view">Drawing view</label><select id="view"><option value="all">Whole drawing</option>'+views+'</select></div><div class="switches">'+[['dim','Dimensions','Dimension'],['center','Centerlines','Center'],['hatch','Sectional hatching','Hatch']].map(([key,label,l])=>'<label><input type="checkbox" data-overlay="'+key+'" '+(prefs[key]?'checked':'')+' '+(m.items.some(i=>i.layer===l)?'':'disabled title="No such marks on this drawing"')+'>'+label+'</label>').join('')+'</div><div class="blueprint"><svg id="blue" role="img" aria-label="'+s[3]+' construction"></svg></div><p class="meta">'+esc(viewsInfo)+'</p>'+plates(s)+'</section>'+
+ $('#main').innerHTML='<div class="eyebrow">'+s[2]+' / '+s[1]+'</div><h2>'+s[3]+'</h2><div class="meta">Manual pp. '+s[4]+' · Drawing '+id.toUpperCase()+'</div><h3>Aim &amp; real-world context</h3><p class="intro">'+s[5]+'</p><p>'+s[6]+'</p>'+m.notes.map(n=>'<p class="callout">'+n+'</p>').join('')+
+ '<section><h3>Blueprint viewer</h3><div class="row"><label for="view">Drawing view</label><select id="view"><option value="all">Whole drawing</option>'+views+'</select></div><div class="switches">'+[['dim','Dimensions','Dimension'],['center','Centerlines','Center'],['hatch','Sectional hatching','Hatch']].map(([key,label,l])=>'<label><input type="checkbox" data-overlay="'+key+'" data-layer="'+l+'">'+label+'</label>').join('')+'</div><div class="blueprint"><svg id="blue" role="img" aria-label="'+s[3]+' construction"></svg></div><p class="meta">'+esc(viewsInfo)+'</p>'+plates(s)+'</section>'+
  '<section><div class="row"><h3>Lab progress</h3><span id="count" class="status" aria-live="polite"></span></div><progress id="bar"></progress><p>Suggested two-hour split: 5 min attendance, 15 min concept, 15 min demonstration, 75 min drawing, 10 min checking and viva.</p></section>'+
  '<details><summary>Teacher’s pre-lab setup checklist</summary><p>'+projection+' For hand-drafted 2D views, the arrangement on the sheet sets the projection.</p><table><thead><tr><th>Layer</th><th>Linetype</th><th>Weight (mm)</th></tr></thead><tbody>'+layers.map(l=>'<tr>'+l.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+prep.map(([a,b],j)=>step('setup-'+j,a,esc(b))).join('')+'</details>'+
  '<section id="construction"><div class="eyebrow">AutoCAD 2020 · Model space</div><h3>Click-by-click construction</h3><p>Start at the command line. Each ↵ means press Enter after the preceding entry, including the last value. At <code>[Enter to finish]</code>, press Enter on an empty prompt. Coordinates are absolute X,Y in mm. Press Esc twice if a different command is active. The origins and page spacing are classroom choices.</p>'+grp+
+ (supplements[id]?'<details class="viewsteps"><summary>'+esc(supplements[id].title)+'</summary>'+supplements[id].steps.map(([title,body],j)=>step('supp-'+j,title,esc(body))).join('')+'</details>':'')+
  (id==='commands'?'<details class="viewsteps"><summary>Editing and display drills</summary>'+drills.map(([a,b],j)=>step('drill-'+j,a,esc(b))).join('')+'</details>':'')+
  step('check','Check and save',checkpoints[id]+' Type Z ↵ E ↵. Compare each view with the plate and its stated dimensions. Type DI ↵, enter the two endpoints of a dimension shown above and read Distance (use Delta X or Delta Y for a projected dimension). Press Ctrl+S.')+'</section>'+
  '<section><h3>Common student mistakes &amp; quick fixes</h3>'+mistakes+'</section>'+
  '<details id="viva"><summary>Instructor Notes &amp; Viva Questions</summary><p>'+t[0]+'</p>'+qs+'</details>'+
- (id==='zero'?'<section><h3>Sheet 3 component reference</h3><dl>'+topics.map(([a,b],j)=>'<dt id="topic-'+j+'">'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl></section>':'')+
+ (['zero','heads','stud'].includes(id)?'<section><h3>Sheet 3 freehand sketch reference</h3><dl>'+topics.map(([a,b],j)=>'<dt id="topic-'+j+'">'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl></section>':'')+
  '<details><summary>Manual viva revision and reading · pp. 66–67</summary>'+referenceViva.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<p>Manual reading: R. K. Dhawan and P. S. Gill, <em>A Textbook of Machine Drawing</em>. Further reading: S. Trymbaka Murthy, <em>Computer Aided Engineering Drawing</em>; K. R. Gopalakrishna, <em>Engineering Graphics</em>; W. J. Luzadder and J. M. Duff, <em>Fundamentals of Engineering Drawing</em>.</p></details>'+
  '<section class="row">'+(sheets.indexOf(s)>0?'<a href="#'+sheets[sheets.indexOf(s)-1][0]+'">← Previous plate</a>':'')+(sheets.indexOf(s)<sheets.length-1?'<a href="#'+sheets[sheets.indexOf(s)+1][0]+'">Next plate →</a>':'')+'</section>';
  $('#view').onchange=()=>display();display();progress();document.title=s[3]+' · CAMD Drawing Studio';
 }
-function display(){paint($('#blue'),active[0],$('#view').value,'lesson');for(const key in prefs)$('#blue').classList.toggle('hide-'+key,!prefs[key]);}
+function display(){
+ const view = $('#view').value;
+ const model = drawings[active[0]];
+ paint($('#blue'), active[0], view, 'lesson');
+ for (const input of document.querySelectorAll('[data-overlay]')) {
+  const available = model.items.some(item => item.layer === input.dataset.layer && (view === 'all' || item.view === Number(view)));
+  input.disabled = !available;
+  input.checked = available && prefs[input.dataset.overlay];
+  input.title = available ? '' : 'This view has no marks on this layer.';
+  $('#blue').classList.toggle('hide-' + input.dataset.overlay, !input.checked);
+ }
+}
 $('#main').addEventListener('change',e=>{if(e.target.dataset.step){checked[e.target.dataset.step]=e.target.checked;save('steps',checked);progress();}if(e.target.dataset.overlay){prefs[e.target.dataset.overlay]=e.target.checked;save('overlays',prefs);display();}});
 $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-plate]');if(!b)return;$('#large').src='assets/p'+b.dataset.plate+'.webp';$('#large').alt=active[3]+' — original manual illustration';$('#caption').textContent='CAMD Lab Manual · page '+b.dataset.plate.split('-')[0];$('#lightbox').showModal();});
 $('#dismiss').onclick=()=>$('#lightbox').close();
 function listTools(){const q=$('#lookup').value.toLowerCase().trim();$('#cmdlist').innerHTML=Object.entries(commands).filter(([k,a])=>[k,...a].join(' ').toLowerCase().includes(q)).map(([k,[a,p,d]])=>'<div class="cmd"><strong>'+k+' · '+a+'</strong><small>'+p+'</small>'+d+'</div>').join('')||'No matching command.';}
 $('#cheat').onclick=()=>{$('#lookup').value='';listTools();$('#modal').showModal();$('#lookup').focus();};$('#close').onclick=()=>$('#modal').close();
 $('#lookup').oninput=listTools;$('#search').oninput=nav;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const target=document.getElementById(a.dataset.jump);if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView();});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const target=document.getElementById(a.dataset.jump);if(target.tagName==='DETAILS')target.open=true;if(a.classList.contains('skip'))target.focus({preventScroll:true});target.scrollIntoView();});
 window.addEventListener('hashchange',()=>{render();$('#main').focus({preventScroll:true});(document.getElementById(location.hash.slice(1))||$('#main')).scrollIntoView();});
 render();paint($('#cover'),'coupling',0,'hero');

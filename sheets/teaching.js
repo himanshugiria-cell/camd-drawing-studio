@@ -50,3 +50,39 @@ const checkpoints={
  rivets:'Count three heads in the single row and six in the double row. Opposite chain-riveted heads lie on the same transverse line.',
  coupling:'Read four bolt centres at 90° on Ø140. Follow the upper half-section from Ø50 shaft through Ø100 hub to Ø200 guard.'
 };
+
+// Syllabus references and classroom tasks supplement the dimensioned plates.
+topics.push(
+ ['Temporary and permanent fasteners', 'Sketch two overlapping strips twice. On the first sketch draw a bolt, nut and washer; on the second draw a rivet with a formed head on each side. Label the joint that can be dismantled by undoing its fastener.'],
+ ['Thread nomenclature, series and designation', 'Draw two adjacent crests. Mark the axial distance between them as pitch. Label crest, root, flank, major and minor diameters. Read M12 × 1.5 as a metric thread with nominal diameter 12 mm and pitch 1.5 mm. Compare the specified fine pitch with the coarse series in a thread table. Use Exercise V to compare thick major and thin minor thread outlines.'],
+ ['Foundation bolts and nut locking', 'Sketch a concrete block in section, a hooked anchor embedded in it, and a machine foot above it. Add the washer and nut above the foot. For a locking example sketch a castellated nut; draw the transverse pin passing through the stud hole and nut slots. Label the separate anchoring and locking functions.'],
+ ['Keys: sunk, saddle, feather and Woodruff', 'Draw a shaft circle inside a hub. In separate sketches show a sunk key entering both members, a saddle key seated against the shaft, a feather key allowing axial sliding, and a Woodruff key seated in a semicircular shaft pocket. Use a longitudinal view to show the curved seat.'],
+ ['Cotter and knuckle joints', 'Sketch a socket and spigot with a flat tapered cotter through aligned slots. For the knuckle joint sketch a single eye between the two fork eyes, add the common pin, and label its rotation axis. Trace the axial load through each sketch.'],
+ ['Rivets, head forms and joint types', 'Sketch a snap head in profile, then a countersunk head seated flush in a tapered recess. Compare overlapping plates with a butt joint using cover straps. In plan draw two aligned rows for chain riveting and offset the second row by half a pitch for zigzag riveting. Use p. 64 for the two assigned lap joints.'],
+ ['Bearing sections', 'Start with a common axis. Sketch inner and outer races with balls between them; replace the balls with cylindrical rollers, then long thin needle rollers. For a footstep bearing turn the shaft vertical and mark the thrust face below its end. Label the load direction in each sketch.'],
+ ['Flange, protected and flexible pin couplings', 'Sketch two coaxial shafts with keyed hubs and facing flanges. Add bolts through the flange pair. For the protected type add a guard rim around the fastener heads; for the flexible type draw a bush around each pin. Check the protected coupling against p. 65.'],
+ ['Welded joints; belts and pulleys; pipes and valves', 'Sketch two plates meeting at a right angle with a triangular fillet weld. For a belt drive draw two pulley circles and their common belt tangents. For a flanged pipe joint draw opposing flanges, a gasket and a continuous bore. For a valve draw the inlet, seat, moving closure, stem and outlet; trace the flow with the valve open.']
+);
+const supplements = {
+ zero: {title:'Drawing methods, instruments and sheet checks · pp. 31–39',steps:[
+  ['Choose a drawing method','Start with a freehand thumbnail to establish proportions. For a finished drawing use a scale for lengths, drafter for parallels, protractor for angles and French curve for smooth noncircular curves. Secure the paper with pins, use a harder pencil for construction and erase surplus guides before darkening the object outline. CAD stores editable geometry in model space.'],
+  ['Read the frame and line conventions','Enlarge the layout on p. 33. Identify the trimmed sheet edge, margin, frame and title block. Open p. 35 and compare visible, hidden, centre, construction and dimension lines. In your own title block enter the sheet number, drawing title, scale, projection, date and initials.'],
+  ['Identify projection','Open the projection figures on pp. 38–39. First angle places the object above the horizontal plane and in front of the vertical plane; third angle places it below and behind. In both methods project perpendicular to the reference plane.']
+ ]},
+ p6: {title:'Missing-view exercise · Sheet 1',steps:[
+  ['Predict before revealing','Select Front in Drawing view. On paper copy its base and hole centre. Mark the 100 mm depth on a separate plan below. Use the source isometric to locate the 20 mm web and 30 mm notch; project their ends vertically from the elevation.'],
+  ['Check the third view','Select Top and compare the notch and hidden bore edges. On the left of the elevation draw the right-side view by transferring height from the front and depth from the plan. Select Right side to compare.']
+ ]},
+ section: {title:'Section conventions · Sheet 2',steps:[
+  ['Trace the cut','Open p. 51. Follow the cutting line in the parent view, look along its arrows and trace only material physically cut. On p. 52 compare the material patterns with the p. 40 key; label the material when a general hatch leaves it ambiguous.'],
+  ['Rib, web and spoke','Sketch a thin rib on a base. For a plane running along the rib, outline the rib and hatch the cut base; leave the rib clear by convention. For a transverse plane draw and hatch the cut rib thickness. Apply the same lengthwise/crosswise check to a spoke or web.'],
+  ['Shaft, pipe and fasteners','In a longitudinal assembly section, leave solid shafts, keys, pins and threaded fasteners clear by convention. For a pipe cut through its axis, hatch both walls and leave the bore clear. In a transverse cut through a solid shaft, hatch the circular material area.'],
+  ['Distinguish hole ends','Sketch a through-hole opening on both faces; then a blind drilled hole with its drill point. Add a flat cylindrical recess for a counterbore, a conical mouth for a countersink and conventional thin thread lines for a tapped hole. Mark the material boundary before picking a hatch point.']
+ ]},
+ spanner: {title:'Additional Sheet 4 skills · isometric drawing and text editing',steps:[
+  ['Open a practice drawing','Press Ctrl+N, select acadiso.dwt and click Open. Follow the metric setup checklist. The example below uses a classroom 30 mm edge.'],
+  ['Construct the isometric face','Type ISODRAFT ↵ Top ↵. Type PL ↵ 100,100 ↵ @30<30 ↵ @30<150 ↵ @30<210 ↵ C ↵. The closed shape is a rhombus representing the top of a square block.'],
+  ['Add its thickness','Type L ↵ 100,100 ↵ @20<270 ↵ ↵. Repeat LINE from 125.981,115 and from 74.019,115 using the same displacement. Connect the three lower endpoints with PL ↵ 74.019,95 ↵ 100,80 ↵ 125.981,95 ↵ ↵.'],
+  ['Edit the note','Type ISODRAFT ↵ Off ↵. Type TEXT ↵ 74,65 ↵ 3 ↵ 0 ↵ Practice block ↵ ↵ using a variable-height text style. Double-click the new note, select its wording, type Isometric block, then click outside the editor. Save this practice DWG separately.']
+ ]}
+};

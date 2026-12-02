@@ -1,7 +1,7 @@
 // Model-space millimetres. View origins describe the positions on the drawing sheet.
 drawings.bolt = {
   labels: [{"name":"Bolt, washer and nut · elevation","x":90,"y":60},{"name":"End view","x":36,"y":60}],
-  notes: ["Use D = 20 and L = 80 mm for this demonstration. The manual gives head thickness 0.75D, thread length 2D, washer thickness 0.15D, nut length D, end-view diameters 2D and 2D + 4. The elevation simplifies the curved chamfer edges."],
+  notes: ["Use D = 20 and L = 80 mm for this demonstration. The manual gives head thickness 0.75D, thread length 2D, washer thickness 0.15D, nut length D, end-view diameters 2D and 2D + 4. The thin three-quarter arc denotes the thread root in the end view. The elevation simplifies the curved chamfer edges."],
   items: [
     // Bolt, washer and nut · elevation
     {"kind":"path","p":[[90,40],[105,40],[105,80],[90,80]],"layer":"Object","view":0,"closed":true},
@@ -28,7 +28,7 @@ drawings.bolt = {
     {"kind":"circle","p":[[36,60]],"layer":"Object","view":1,"r":22},
     {"kind":"path","p":[[36,80],[18.679,70],[18.679,50],[36,40],[53.321,50],[53.321,70]],"layer":"Object","view":1,"closed":true},
     {"kind":"circle","p":[[36,60]],"layer":"Object","view":1,"r":10},
-    {"kind":"circle","p":[[36,60]],"layer":"Object","view":1,"r":8},
+    {"kind":"arc","p":[[44,60],[28,60],[36,52]],"layer":"Detail","view":1},
     {"kind":"path","p":[[11,60],[61,60]],"layer":"Center","view":1,"closed":false},
     {"kind":"path","p":[[36,35],[36,85]],"layer":"Center","view":1,"closed":false}
   ]

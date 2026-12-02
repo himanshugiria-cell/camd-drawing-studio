@@ -13,12 +13,12 @@ drawings.section = {
     // Top · cutting plane through axis
     {"kind":"circle","p":[[140,55]],"layer":"Object","view":1,"r":30},
     {"kind":"circle","p":[[140,55]],"layer":"Object","view":1,"r":12},
-    {"kind":"path","p":[[104,55],[176,55]],"layer":"Center","view":1,"closed":false},
+    {"kind":"path","p":[[104,55],[176,55]],"layer":"Cutting","view":1,"closed":false},
     {"kind":"path","p":[[140,19],[140,91]],"layer":"Center","view":1,"closed":false},
-    {"kind":"path","p":[[105,55],[105,48]],"layer":"Center","view":1,"closed":false},
-    {"kind":"path","p":[[103.5,51],[105,48],[106.5,51]],"layer":"Center","view":1,"closed":false},
-    {"kind":"path","p":[[175,55],[175,48]],"layer":"Center","view":1,"closed":false},
-    {"kind":"path","p":[[173.5,51],[175,48],[176.5,51]],"layer":"Center","view":1,"closed":false},
+    {"kind":"path","p":[[105,55],[105,48]],"layer":"Arrow","view":1,"closed":false},
+    {"kind":"path","p":[[103.5,51],[105,48],[106.5,51]],"layer":"Arrow","view":1,"closed":false},
+    {"kind":"path","p":[[175,55],[175,48]],"layer":"Arrow","view":1,"closed":false},
+    {"kind":"path","p":[[173.5,51],[175,48],[176.5,51]],"layer":"Arrow","view":1,"closed":false},
     {"kind":"text","p":[[104,57]],"layer":"Dimension","view":1,"value":"A","size":3},
     {"kind":"text","p":[[174,57]],"layer":"Dimension","view":1,"value":"A","size":3},
     // Right side · exterior

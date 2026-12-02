@@ -1,9 +1,9 @@
 // Model-space millimetres. View origins describe the positions on the drawing sheet.
 drawings.p7 = {
-  labels: [{"name":"Front · F","x":25,"y":35},{"name":"Top · third angle","x":25,"y":104},{"name":"Side · S","x":215,"y":35}],
-  notes: ["The plate prints 42 overall, 22 at the foot and 30 above the foot. These cannot all describe the same stack. This construction uses 42 and 22, giving 20 exposed. The bore is 24 deep. Record this choice."],
+  labels: [{"name":"Front · E","x":25,"y":35},{"name":"Top · third angle","x":25,"y":104},{"name":"Side · S","x":215,"y":35}],
+  notes: ["The plate prints 42 overall, 22 at the foot and 30 above the foot. These cannot all describe the same stack. This construction uses 42 and 22, giving 20 exposed. The bore is 24 deep. In the S view the lower 4 mm of each bore wall coincides with a visible fork edge; the visible line takes precedence. Measure from y = 77 to the hidden floor at y = 53 to check all 24 mm."],
   items: [
-    // Front · F
+    // Front · E
     {"kind":"path","p":[[25,35],[175,35],[175,57],[136,57],[136,77],[64,77],[64,57],[25,57]],"layer":"Object","view":0,"closed":true},
     {"kind":"path","p":[[64,35],[64,57]],"layer":"Object","view":0,"closed":false},
     {"kind":"path","p":[[136,35],[136,57]],"layer":"Object","view":0,"closed":false},

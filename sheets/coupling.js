@@ -5,7 +5,7 @@ drawings.coupling = {
   items: [
     // End view · four bolts
     {"kind":"circle","p":[[105,127]],"layer":"Object","view":0,"r":100},
-    {"kind":"circle","p":[[105,127]],"layer":"Object","view":0,"r":90},
+    {"kind":"circle","p":[[105,127]],"layer":"Object","view":0,"r":94},
     {"kind":"circle","p":[[105,127]],"layer":"Object","view":0,"r":50},
     {"kind":"circle","p":[[105,127]],"layer":"Object","view":0,"r":25},
     {"kind":"path","p":[[105,211],[92.876,204],[92.876,190],[105,183],[117.124,190],[117.124,204]],"layer":"Object","view":0,"closed":true},
