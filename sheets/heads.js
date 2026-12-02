@@ -1,0 +1,48 @@
+// Model-space millimetres. View origins describe the positions on the drawing sheet.
+drawings.heads = {
+  labels: [{"name":"Head forms · front elevations","x":30,"y":95},{"name":"Ends · rounded / cone / flat / cup / dog","x":30,"y":42}],
+  notes: [],
+  items: [
+    // Head forms · front elevations
+    {"kind":"path","p":[[30,95],[40,95],[40,110],[30,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[72,95],[82,95],[82,110],[72,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[114,95],[124,95],[124,110],[114,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[156,95],[166,95],[166,110],[156,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[198,95],[208,95],[208,110],[198,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[240,95],[250,95],[250,110],[240,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"arc","p":[[26,110],[35,118],[44,110]],"layer":"Object","view":0},
+    {"kind":"path","p":[[26,110],[44,110]],"layer":"Object","view":0,"closed":false},
+    {"kind":"path","p":[[69.5,110],[84.5,110],[84.5,116],[69.5,116]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[111.5,115],[126.5,115],[121.5,110],[116.5,110]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[153.5,110],[168.5,110],[168.5,120],[153.5,120]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[34,117.8],[34,115],[36,115],[36,117.8]],"layer":"Object","view":0,"closed":false},
+    {"kind":"path","p":[[76,116],[76,114],[78,114],[78,116]],"layer":"Object","view":0,"closed":false},
+    {"kind":"path","p":[[118,115],[118,113],[120,113],[120,115]],"layer":"Object","view":0,"closed":false},
+    {"kind":"path","p":[[202,110],[202,107],[204,107],[204,110]],"layer":"Object","view":0,"closed":false},
+    {"kind":"path","p":[[158,120],[158,115],[161,114],[164,115],[164,120]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[242,110],[242,105],[245,104],[248,105],[248,110]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[35,90],[35,120]],"layer":"Center","view":0,"closed":false},
+    {"kind":"path","p":[[77,90],[77,120]],"layer":"Center","view":0,"closed":false},
+    {"kind":"path","p":[[119,90],[119,120]],"layer":"Center","view":0,"closed":false},
+    {"kind":"path","p":[[161,90],[161,120]],"layer":"Center","view":0,"closed":false},
+    {"kind":"path","p":[[203,90],[203,120]],"layer":"Center","view":0,"closed":false},
+    {"kind":"path","p":[[245,90],[245,120]],"layer":"Center","view":0,"closed":false},
+    {"kind":"dim","p":[[30,95],[40,95],[35,91]],"layer":"Dimension","view":0},
+    // Ends · rounded / cone / flat / cup / dog
+    {"kind":"path","p":[[30,42],[30,56],[40,56],[40,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"arc","p":[[30,42],[35,40.66],[40,42]],"layer":"Object","view":1},
+    {"kind":"path","p":[[72,42],[72,56],[82,56],[82,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[72,42],[77,39.113],[82,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[114,42],[114,56],[124,56],[124,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[114,42],[116,40],[122,40],[124,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[156,42],[156,56],[166,56],[166,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[156,42],[158,40],[161,41.732],[164,40],[166,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[198,42],[198,56],[208,56],[208,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[198,42],[199,42],[199,40],[207,40],[207,42],[208,42]],"layer":"Object","view":1,"closed":false},
+    {"kind":"path","p":[[35,38],[35,60]],"layer":"Center","view":1,"closed":false},
+    {"kind":"path","p":[[77,38],[77,60]],"layer":"Center","view":1,"closed":false},
+    {"kind":"path","p":[[119,38],[119,60]],"layer":"Center","view":1,"closed":false},
+    {"kind":"path","p":[[161,38],[161,60]],"layer":"Center","view":1,"closed":false},
+    {"kind":"path","p":[[203,38],[203,60]],"layer":"Center","view":1,"closed":false}
+  ]
+};
