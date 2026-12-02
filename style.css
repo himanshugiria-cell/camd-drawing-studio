@@ -5,3 +5,55 @@ header,.hero,.desk,footer{max-width:1480px;margin:auto;padding-inline:clamp(18px
 @media(max-width:850px){.desk{grid-template-columns:195px minmax(0,1fr);gap:18px}header nav{display:none}}
 @media(max-width:650px){header{min-height:68px;gap:5px}.brand{font-size:21px}.brand svg{width:28px}.actions{gap:4px}.actions button{padding:6px;font-size:12px}.hero{grid-template-columns:1fr 0.8fr;gap:10px;padding-block:20px}.hero h1{font-size:39px}.hero .eyebrow{font-size:9px}.hero figure{padding:5px}#cover{height:135px}.hero figcaption{font-size:8px}.hero p{font-size:13px}.desk{display:block;padding-block:16px}aside{position:static;max-height:none;padding:0}#index{max-height:168px;overflow:auto;border-bottom:1px solid var(--rule)}main{padding-top:16px}.intro{font-size:19px}.row select{width:100%}.hero .jump{font-size:12px}.switches{gap:6px}.switches label{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Course navigation stays visible alongside the existing header controls. */
+.semester-switcher {
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--white);
+  font-family: inherit;
+}
+.semester-switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: inherit;
+  color: var(--ink);
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.semester-switcher a[aria-current] {
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 700;
+}
+.semester-switcher a:hover { text-decoration: underline; }
+.semester-switcher a:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+
+@media (max-width: 1100px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 12px;
+    row-gap: 8px;
+  }
+}
+@media (max-width: 650px) {
+  header .semester-switcher {
+    margin-inline: auto;
+    order: 1;
+  }
+  header::before {
+    content: "";
+    flex-basis: 100%;
+    height: 0;
+    order: 1;
+    margin-bottom: -8px;
+  }
+}
