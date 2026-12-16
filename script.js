@@ -71,7 +71,7 @@ function paint(el,id,v,unique){
 }
 function teachingFor(id){return teaching[id]??(id==='stud'||id==='heads'?teaching.fast:['p6','p7','p10','bracket'].includes(id)?teaching.ortho:teaching.section);}
 function step(key,title,html){
- const id=active[0]+'/'+key;stepIds.push(id);
+ const id=[active[0],drawings[active[0]].revision,key].filter(Boolean).join('/');stepIds.push(id);
  return '<div class="step"><input aria-label="'+esc(title)+' completed" id="step-'+key+'" data-step="'+id+'" type="checkbox" '+(checked[id]?'checked':'')+'><label for="step-'+key+'"><b>'+esc(title)+'</b>'+html+'</label></div>';
 }
 function toolName(i){return ({path:i.p.length===2?'LINE':'PLINE',circle:'CIRCLE',arc:'ARC',hatch:'HATCH',dim:'DIMLINEAR',text:'TEXT'})[i.kind];}
@@ -99,7 +99,8 @@ function guide(i,n,angle){
 }
 function nav(){
  const q=$('#search').value.trim().toLowerCase();let group='',html='';
- for(const s of sheets){if(!s.join(' ').toLowerCase().includes(q))continue;
+ for(const s of sheets){if(!s.join(' ').toLowerCase().includes(q) &&
+    !(drawings[s[0]].revision==='III2' && s[7].split(' ').some(plate=>plate.split('-')[0]===q)))continue;
  if(group!==s[2]){group=s[2];html+='<div class="group">'+group+'</div>';}
  html+='<a href="#'+s[0]+'" '+(s[0]===active?.[0]?'aria-current="page"':'')+'><span>'+s[1]+'</span>'+s[3]+'</a>';
  }
@@ -121,7 +122,7 @@ function render(){
  const items=m.items.map((i,n)=>({i,n})).filter(x=>x.i.view===j);
  return '<details class="viewsteps" '+(!j?'open':'')+'><summary>'+esc(v.name)+' · '+items.length+' actions</summary>'+items.map(({i,n})=>guide(i,n,(id==='stud'&&i.p[0][1]<70)||(id==='rivets'&&i.p[0][1]>143)||(id==='coupling'&&i.p[0][0]>312)?90:0)).join('')+'</details>';
  }).join('');
- const projection=id==='p7'?'Third angle. Place the plan above the front view.': 'First angle for orthographic layouts. Place the plan below the front and the right-side view to its left.';
+ const projection=m.revision==='III2'?'Follow the labelled view arrangement on this plate. The sections are placed for comparison.':id==='p7'?'Third angle. Place the plan above the front view.': 'First angle for orthographic layouts. Place the plan below the front and the right-side view to its left.';
  $('#main').innerHTML='<div class="eyebrow">'+s[2]+' / '+s[1]+'</div><h2>'+s[3]+'</h2><div class="meta">Manual pp. '+s[4]+' · Drawing '+id.toUpperCase()+'</div><h3>Aim &amp; real-world context</h3><p class="intro">'+s[5]+'</p><p>'+s[6]+'</p>'+m.notes.map(n=>'<p class="callout">'+n+'</p>').join('')+
  '<section><h3>Blueprint viewer</h3><div class="row"><label for="view">Drawing view</label><select id="view"><option value="all">Whole drawing</option>'+views+'</select></div><div class="switches">'+[['dim','Dimensions','Dimension'],['center','Centerlines','Center'],['hatch','Sectional hatching','Hatch']].map(([key,label,l])=>'<label><input type="checkbox" data-overlay="'+key+'" data-layer="'+l+'">'+label+'</label>').join('')+'</div><div class="blueprint"><svg id="blue" role="img" aria-label="'+s[3]+' construction"></svg></div><p class="meta">'+esc(viewsInfo)+'</p>'+plates(s)+'</section>'+
  '<section><div class="row"><h3>Lab progress</h3><span id="count" class="status" aria-live="polite"></span></div><progress id="bar"></progress><p>Suggested two-hour split: 5 min attendance, 15 min concept, 15 min demonstration, 75 min drawing, 10 min checking and viva.</p></section>'+
