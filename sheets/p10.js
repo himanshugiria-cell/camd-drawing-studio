@@ -31,6 +31,16 @@ drawings.p10 = {
     {"kind":"path","p":[[230,32],[230,48]],"layer":"Center","view":2,"closed":false},
     {"kind":"path","p":[[185.5,112],[229.5,112]],"layer":"Center","view":2,"closed":false},
     {"kind":"path","p":[[207.5,90],[207.5,134]],"layer":"Center","view":2,"closed":false},
-    {"kind":"dim","p":[[170,12],[245,12],[206,6]],"layer":"Dimension","view":2}
+    {"kind":"dim","p":[[170,12],[245,12],[206,6]],"layer":"Dimension","view":2},
+    // Append projected edges to preserve existing checklist IDs.
+    {"kind":"path","p":[[179,151],[179,163]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[191,151],[191,163]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[224,151],[224,163]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[236,151],[236,163]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[42,151],[42,163]],"layer":"Hidden","view":1,"closed":false},
+    {"kind":"path","p":[[54,151],[54,163]],"layer":"Hidden","view":1,"closed":false},
+    {"kind":"path","p":[[170,151],[245,151]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[170,24],[245,24]],"layer":"Hidden","view":2,"closed":false},
+    {"kind":"path","p":[[170,56],[245,56]],"layer":"Hidden","view":2,"closed":false}
   ]
 };
