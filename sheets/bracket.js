@@ -1,7 +1,7 @@
 // Model-space millimetres. View origins describe the positions on the drawing sheet.
 drawings.bracket = {
   labels: [{"name":"Front · holed wall","x":115,"y":95},{"name":"Top","x":115,"y":24},{"name":"Side · exterior","x":25,"y":95}],
-  notes: ["The notch height is a 10 mm teaching choice. The scan specifies its 40 mm width."],
+  notes: ["Page 62 specifies a 40 mm wide notch. This construction assumes a 10 mm high notch through the full 40 mm depth. The Ø10 bore opens into the notch, so its hidden edges stop at the notch roof. In the right-side view, the far chamfer edge is hidden at height 60 mm."],
   items: [
     // Front · holed wall
     {"kind":"path","p":[[115,95],[125,95],[125,105],[165,105],[165,95],[175,95],[175,170],[130,170],[115,155]],"layer":"Object","view":0,"closed":true},
@@ -21,8 +21,17 @@ drawings.bracket = {
     {"kind":"path","p":[[25,95],[65,95],[65,115],[40,115],[40,170],[25,170]],"layer":"Object","view":2,"closed":true},
     {"kind":"path","p":[[25,125],[40,125]],"layer":"Hidden","view":2,"closed":false},
     {"kind":"path","p":[[25,145],[40,145]],"layer":"Hidden","view":2,"closed":false},
-    {"kind":"path","p":[[47.5,95],[47.5,115]],"layer":"Hidden","view":2,"closed":false},
-    {"kind":"path","p":[[57.5,95],[57.5,115]],"layer":"Hidden","view":2,"closed":false},
-    {"kind":"dim","p":[[25,95],[25,170],[17,135]],"layer":"Dimension","view":2}
+    {"kind":"path","p":[[47.5,105],[47.5,115]],"layer":"Hidden","view":2,"closed":false},
+    {"kind":"path","p":[[57.5,105],[57.5,115]],"layer":"Hidden","view":2,"closed":false},
+    {"kind":"dim","p":[[25,95],[25,170],[17,135]],"layer":"Dimension","view":2},
+    // Append projected edges to preserve existing checklist IDs.
+    {"kind":"path","p":[[140,105],[140,115]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[150,105],[150,115]],"layer":"Hidden","view":0,"closed":false},
+    {"kind":"path","p":[[135,49],[135,64]],"layer":"Hidden","view":1,"closed":false},
+    {"kind":"path","p":[[155,49],[155,64]],"layer":"Hidden","view":1,"closed":false},
+    {"kind":"path","p":[[125,24],[125,64]],"layer":"Hidden","view":1,"closed":false},
+    {"kind":"path","p":[[165,24],[165,64]],"layer":"Hidden","view":1,"closed":false},
+    {"kind":"path","p":[[25,105],[65,105]],"layer":"Hidden","view":2,"closed":false},
+    {"kind":"path","p":[[25,155],[40,155]],"layer":"Hidden","view":2,"closed":false}
   ]
 };
