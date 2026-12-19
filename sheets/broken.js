@@ -2,7 +2,7 @@
 drawings.broken = {
   revision: "III2",
   labels: [{"name":"Plan · four fixings"},{"name":"Local section"}],
-  notes: ["The manual gives no numerical dimensions for this figure. All sizes here are classroom examples in mm.","Use short connected segments to approximate the break. No cutting-plane arrows are needed. The two bolt holes on the viewing axis project onto one another."],
+  notes: ["The manual gives no numerical dimensions for this figure. All sizes here are classroom examples in mm.","Use short connected segments to approximate the break. No cutting-plane arrows are needed. The two Ø8 fixing holes on the viewing axis project onto one another, so their central hidden edges in the flange are 8 mm apart. The Ø16 axial bore is shown in the hub, ending at the top of the flange as on the manual plate."],
   items: [
     // Plan · four fixings
     {"kind":"circle","p":[[70,151]],"layer":"Object","view":0,"r":44},
@@ -21,6 +21,7 @@ drawings.broken = {
     {"kind":"path","p":[[26,23],[114,23],[114,33],[26,33]],"layer":"Object","view":1,"closed":true},
     {"kind":"path","p":[[32,23],[32,33]],"layer":"Hidden","view":1,"closed":false},
     {"kind":"path","p":[[40,23],[40,33]],"layer":"Hidden","view":1,"closed":false},
+    // The central projected fixing-hole pair is Ø8, not the Ø16 hub bore.
     {"kind":"path","p":[[66,23],[66,33]],"layer":"Hidden","view":1,"closed":false},
     {"kind":"path","p":[[74,23],[74,33]],"layer":"Hidden","view":1,"closed":false},
     {"kind":"path","p":[[100,23],[100,33]],"layer":"Hidden","view":1,"closed":false},

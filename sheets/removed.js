@@ -2,10 +2,10 @@
 drawings.removed = {
   revision: "III2",
   labels: [{"name":"Parent · cutting stations"},{"name":"Right end"},{"name":"Section A–A"},{"name":"Section B–B"}],
-  notes: ["The manual gives no numerical dimensions for this figure. All sizes here are classroom examples in mm.","Use the lettering to locate each cut. Sections are displayed above the parent view for clarity. The manual does not dimension the internal transitions. Use the original plate for the intended arrangement."],
+  notes: ["The manual gives no numerical dimensions for this figure. All sizes here are classroom examples in mm.","Use the lettering to locate each cut. Sections are displayed above the parent view for clarity. In A–A the four hatched lands span the 12 mm neck; the larger unhatched outline is the left flange seen beyond the cutting plane. Its top and bottom align with that flange in the parent view. The manual does not dimension the internal transitions; these are consistent classroom dimensions."],
   items: [
     // Parent · cutting stations
-    {"kind":"path","p":[[24,26],[39,26],[39,54],[24,54]],"layer":"Object","view":0,"closed":true},
+    {"kind":"path","p":[[24,20],[39,20],[39,54],[24,54]],"layer":"Object","view":0,"closed":true},
     {"kind":"path","p":[[39,34],[51,34],[51,46],[39,46]],"layer":"Object","view":0,"closed":true},
     {"kind":"circle","p":[[45,40]],"layer":"Object","view":0,"r":2},
     {"kind":"path","p":[[51,20],[103,20],[103,60],[51,60]],"layer":"Object","view":0,"closed":true},
@@ -41,9 +41,9 @@ drawings.removed = {
     {"kind":"path","p":[[157,34],[157,46]],"layer":"Hidden","view":1,"closed":false},
     {"kind":"path","p":[[120,40],[166,40]],"layer":"Center","view":1,"closed":false},
     {"kind":"path","p":[[143,17],[143,63]],"layer":"Center","view":1,"closed":false},
-    // Section A–A
-    {"kind":"arc","p":[[54,119],[40,85],[26,119]],"layer":"Object","view":2},
-    {"kind":"path","p":[[26,119],[54,119]],"layer":"Object","view":2,"closed":false},
+    // A–A: uncut left flange in the background; the four hatched neck lands are the cut.
+    {"kind":"arc","p":[[54.283,119],[40,85],[25.717,119]],"layer":"Object","view":2},
+    {"kind":"path","p":[[25.717,119],[54.283,119]],"layer":"Object","view":2,"closed":false},
     {"kind":"path","p":[[26,99],[38,99],[38,103],[26,103]],"layer":"Object","view":2,"closed":true},
     {"kind":"hatch","p":[[32.0,101.0]],"layer":"Hatch","view":2},
     {"kind":"path","p":[[26,107],[38,107],[38,111],[26,111]],"layer":"Object","view":2,"closed":true},
